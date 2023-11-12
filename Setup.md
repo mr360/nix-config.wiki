@@ -1,4 +1,4 @@
-## Build Usb Installer
+## Build Live Installer
 - TODO
 
 ## Installation
