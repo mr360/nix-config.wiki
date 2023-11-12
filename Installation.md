@@ -1,5 +1,8 @@
-## Installation 
-This section will cover the installation process which entails the creation of a live-usb for installation on the desired system.
+## Usb Installer
+- TODO
+
+## Installation
+- TODO
 
 ## First Use Setup
 A few manual steps are needed to complete the NixOS setup. Not all actions are required rather they depend on the machine.
