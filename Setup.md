@@ -14,3 +14,9 @@ A few manual steps are needed to complete the NixOS setup. Not all actions are r
   - Bind9 Setup 
   - Code Setup 
   - Jellyfin Setup 
+
+## Notice
+- Review `remote.*.home` in NixOS config if the hostname is changed in bind9 `.zone` file. 
+- Review `programs.git` `userName` and `userEmail`
+- Review & append `syncthingtray.ini` connections 
+- Prefer to configure server first and then client machines
