@@ -1,4 +1,5 @@
-## Syncthing 
+# 23.11 
+### Syncthing 
 
 - **Issue 1:** Syncthing services will not startup due the service trying to create the `.config/syncthing` folder within `/var/lib/`
     - **Resolution:** `sudo ln -s /home/<user>/.config/syncthing /var/lib/syncthing`
