@@ -7,4 +7,8 @@
 - **Issue 2:** SyncthingTray will not sync because the API key doesn't match after Syncthing update.
     - **Resolution:**  The `synthingtray.ini` `apiKey` needs to be updated to match the Syncthing GUI apiKey value stored in  `.config/syncthing/config.xml`
 
+# 24.05
+
+- No issues to report
+
 
