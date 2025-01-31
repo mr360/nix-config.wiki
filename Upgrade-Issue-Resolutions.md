@@ -11,4 +11,6 @@
 
 - No issues to report
 
+# 24.11
 
+- Terminal backspace doesn't work -- might be an issue with TMux as backspace is nominal in other applications
