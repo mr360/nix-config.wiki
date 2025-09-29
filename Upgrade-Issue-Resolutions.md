@@ -15,3 +15,7 @@
 
 - Terminal backspace doesn't work -- might be an issue with TMux as backspace is nominal in other applications
     - **Resolution:** Backspace maps to `C-h` and `C-h` was being mapped to moving between TMux panes. [commit/879970a](https://github.com/mr360/nix-config/commit/879970a0f2ea27a51ab066de71426432b271cd5a)
+
+# 25.05
+- Upgrade devcontainer-cli node version to 20 as 18 is depreciated 
+- Add `security.pam.services.xscreensaver.enable = true;` to resolve password initiation failure for xscreensaver.
