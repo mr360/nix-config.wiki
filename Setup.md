@@ -1,8 +1,45 @@
 ## Build Live Installer
-- TODO
+- `nix build --experimental-features 'nix-command flakes' .#nixosConfigurations.live-usb.config.system.build.isoImage --impure`
 
 ## Installation
-- TODO
+
+1. Partition Disk
+
+```bash
+sudo parted /dev/sda
+mklabel gpt
+mkpart ESP fat32 1MiB 513MiB
+mkpart primary 513MiB 100%
+quit
+```
+
+2. Format Partitions
+
+```bash
+mkfs.fat -F32 /dev/sda1
+mkfs.ext4 /dev/sda2
+```
+
+3. Mount Filesystems
+
+```bash
+sudo mount /dev/sda2 /mnt
+mkdir -p /mnt/boot
+sudo mount /dev/sda1 /mnt/boot
+```
+
+4. Copy SSH Credentials
+
+```bash
+sudo cp -r /iso/etc/nixos/dotfile/ /etc/nixos/
+sudo chmod 600 /etc/nixos/dotfile/.cred/user/live/ssh/*
+```
+
+5. Start SSH Agent
+
+```bash
+eval "$(ssh-agent -s)"
+```
 
 ## First Use Setup
 A few manual steps are needed to complete the NixOS setup. Not all actions are required rather they depend on the machine.
