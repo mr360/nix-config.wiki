@@ -35,11 +35,25 @@ sudo cp -r /iso/etc/nixos/dotfile/ /etc/nixos/
 sudo chmod 600 /etc/nixos/dotfile/.cred/user/live/ssh/*
 ```
 
-5. Start SSH Agent
+5. Start SSH Agent and Generate NixOS Config
 
 ```bash
 eval "$(ssh-agent -s)"
+nixos-generate-config --root /mnt
 ```
+
+6. Clone passwd into /mnt/etc/nixos/ 
+
+```bash
+sudo git clone git@github.com:mr360/passwd.git
+```
+
+7. Install NixOS 
+
+```bash
+nixos-install
+```
+
 
 ## First Use Setup
 A few manual steps are needed to complete the NixOS setup. Not all actions are required rather they depend on the machine.
