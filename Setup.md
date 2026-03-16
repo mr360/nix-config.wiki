@@ -39,7 +39,7 @@ sudo chmod 600 /etc/nixos/dotfile/.cred/user/live/ssh/*
 
 ```bash
 eval "$(ssh-agent -s)"
-nixos-generate-config --root /mnt
+sudo nixos-generate-config --root /mnt
 ```
 
 6. Clone passwd into /mnt/etc/nixos/ 
@@ -51,7 +51,7 @@ sudo git clone git@github.com:mr360/passwd.git
 7. Install NixOS 
 
 ```bash
-nixos-install
+sudo nixos-install
 ```
 
 
