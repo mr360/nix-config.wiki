@@ -66,6 +66,35 @@ A few manual steps are needed to complete the NixOS setup. Not all actions are r
   - Code Setup 
   - Jellyfin Setup 
 
+## Server Setup 
+
+```
+[foxskis@storage-r710:~/nix-config]$ journalctl -u docker-coder.service --follow
+[foxskis@storage-r710:~/nix-config]$ sudo systemctl restart docker-coder.service
+[foxskis@storage-r710:~/nix-config]$ docker container exec -it coder-postgresdb bash
+root@d93a72511133:/# sh bootstrap/bootstrap.sh
+INSERT 0 1
+INSERT 0 1
+root@d93a72511133:/# exit
+exit
+
+[foxskis@storage-r710:~/nix-config]$ docker container exec -it jellyfin bash
+root@25e27e8de0a8:/# sh installer/install.sh
+....
+exit
+
+[foxskis@storage-r710:~/nix-config]$ docker container exec -it nextcloud bash
+root@13e268b2f625:/# sh installer/installer.sh
+⏳ Waiting for database (nextcloud-mariadb:3306)...
+✅ Database is reachable
+🚀 Installing Nextcloud...
+...
+exit
+
+```
+
+
+
 ## Notice
 - Review `remote.*.home` in NixOS config if the hostname is changed in bind9 `.zone` file. 
 - Review `programs.git` `userName` and `userEmail`
